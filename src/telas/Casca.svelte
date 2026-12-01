@@ -136,7 +136,7 @@
 		{:else if ex.seg === 'tags'}
 			<HashtagsSeguidas f={st.followedTags} aoTentar={c.carregarHashtags} aoAbrir={c.abrirTag} aoDeixar={c.deixarTag} />
 		{:else if ex.seg === 'other'}
-			<OutraInstancia host={ex.otherHost} salvas={ambiente.outras} aoIr={c.irOutra} />
+			<OutraInstancia host={ex.otherHost} salvas={ambiente.outras} aoIr={c.irOutra} aoRemover={c.esquecerOutra} />
 			{#if ex.otherHost}{@render linha('other', { readonly: true, host: ex.otherHost })}{/if}
 		{:else}
 			{@render linha(ex.seg)}

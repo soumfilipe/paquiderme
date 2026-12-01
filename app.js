@@ -1944,11 +1944,24 @@ function goOther(raw) {
   const host = normalizeHost(raw);
   if (!host) { toast('Endereço de instância inválido.'); return; }
   state.explore.otherHost = host;
+  state.other = mkList();
+  loadList('other'); // a instância só é lembrada (lista e último endereço) se a consulta der certo
+}
+
+function rememberOther(host) {
   store.set('otherHost', host);
   ambiente.outras = [host, ...ambiente.outras.filter((x) => x !== host)].slice(0, 8);
   store.set('otherHosts', ambiente.outras);
-  state.other = mkList();
-  loadList('other');
+}
+
+function forgetOther(host) {
+  ambiente.outras = ambiente.outras.filter((x) => x !== host);
+  store.set('otherHosts', ambiente.outras);
+  if (state.explore.otherHost === host) {
+    state.explore.otherHost = '';
+    store.set('otherHost', '');
+    state.other = mkList();
+  }
 }
 
 function ensureExploreLoaded() {
@@ -2039,6 +2052,7 @@ function cascaCtx() {
       try { await api(`/api/v1/tags/${encodeURIComponent(name)}/unfollow`, { method: 'POST' }); f.items = f.items.filter((x) => x.name !== name); } catch (e) { toast(e.message); }
     },
     irOutra: goOther,
+    esquecerOutra: forgetOther,
   };
 }
 
@@ -2104,6 +2118,7 @@ async function loadList(kind, append = false) {
     }
     if (!append) { st.cached = false; window.scrollTo(0, 0); }
     if (!append) saveCache(kind);
+    if (kind === 'other' && !append && spec.host) rememberOther(spec.host);
     if (kind === 'notifications' && !append && state.tab === 'notifications') markNotificationsRead();
   } catch (e) {
     st.error = kind === 'other' && [401, 403, 422].includes(e.status)
