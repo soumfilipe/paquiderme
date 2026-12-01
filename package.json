@@ -14,7 +14,7 @@
     "eslint": "^10.15.0",
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.14.0",
-    "svelte": "^5.0.0",
+    "svelte": "^5.59.2",
     "vite": "^7.0.0"
   },
   "dependencies": {
