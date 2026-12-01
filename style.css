@@ -550,7 +550,7 @@ body.has-dock #view { padding-bottom: calc(var(--tabbar-h) + var(--sab) + 96px);
 
 /* Cartão de link */
 .link-card { display: block; margin-top: 10px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; background: var(--surface-2); }
-.link-card .card-img { display: block; width: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; background: var(--border); height: auto; }
+.link-card .card-img { display: block; width: 100%; aspect-ratio: 1.91 / 1; max-height: 320px; object-fit: cover; background: var(--border); height: auto; }
 .card-text { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; min-width: 0; }
 .card-site { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-title { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -638,3 +638,21 @@ input, textarea, select { border-radius: var(--radius-field); }
 
 .alarm { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 16px 0; padding: 10px 14px; border: 1px solid var(--danger); border-radius: var(--radius-field); background: var(--surface-2); font-size: 14px; }
 .alarm .link { flex: none; color: var(--accent); background: none; border: 0; font-weight: 600; }
+
+/* ---------- Telas largas (desktop) ----------
+   O desenho é de celular: no desktop o conteúdo vira uma coluna centralizada e as barras fixas (abas, botão de
+   compor, busca) acompanham essa coluna. No celular nada muda. */
+:root { --coluna: 640px; --margem-coluna: calc(50% - var(--coluna) / 2); }
+@media (min-width: 720px) {
+  #view { max-width: var(--coluna); margin-inline: auto; min-height: 100vh; border-inline: 1px solid var(--border); }
+  #tabs { left: var(--margem-coluna); right: var(--margem-coluna); border-inline: 1px solid var(--border); }
+  #fab { right: calc(var(--margem-coluna) + var(--ro-espaco-4)); }
+  #search-dock { left: calc(var(--margem-coluna) + 12px); right: calc(var(--margem-coluna) + 84px); }
+  #search-dock.kb { right: calc(var(--margem-coluna) + 12px); }
+  #statusbg { display: none; }
+
+  /* mídia: nunca esticada nem cortada demais; uma só aparece inteira (com fundo nas sobras), várias em grade 4:3 */
+  .media.one img, .media.one video { width: auto; max-width: 100%; max-height: 560px; margin-inline: auto; object-fit: contain; }
+  .media.one { justify-items: center; }
+  .media:not(.one) img, .media:not(.one) video { aspect-ratio: 4 / 3; max-height: none; height: auto; object-fit: cover; }
+}
