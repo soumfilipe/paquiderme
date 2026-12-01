@@ -20,7 +20,7 @@ jobs:
       - run: npm run build
       - run: npm audit --audit-level=high
       # testes de ponta a ponta: Playwright (Python) com o Chrome que já vem no runner e a API simulada
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install playwright
