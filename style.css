@@ -656,3 +656,17 @@ input, textarea, select { border-radius: var(--radius-field); }
   .media.one { justify-items: center; }
   .media:not(.one) img, .media:not(.one) video { aspect-ratio: 4 / 3; max-height: none; height: auto; object-fit: cover; }
 }
+
+/* Telas muito largas: a barra de abas vira lateral, colada à esquerda da coluna, e o botão de compor desce para a base. */
+@media (min-width: 1000px) {
+  :root { --tabbar-h: 0px; --ro-avisos-base: 84px; }
+  #tabs {
+    top: 0; bottom: 0; left: auto; right: calc(50% + var(--coluna) / 2);
+    width: 96px; height: auto; padding: calc(var(--sat) + 16px) 8px 16px;
+    flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 8px;
+    border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  #tabs button { flex: none; max-width: none; min-height: 64px; }
+  #fab { bottom: calc(var(--sab) + 24px); }
+  #search-dock { bottom: calc(var(--sab) + 24px); }
+}
