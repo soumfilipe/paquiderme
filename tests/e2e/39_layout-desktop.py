@@ -55,11 +55,20 @@ with sync_playwright() as p:
         ir(w,900,False); m=medidas()
         assert m["view"]["w"]<=642, (w,m["view"])
         assert abs((m["view"]["l"]+m["view"]["r"])/2-w/2)<20, m["view"]          # centralizada
-        assert m["tabs"]["w"]<=642 and m["fab"]["r"]<=m["view"]["r"]+1, m
+        assert m["fab"]["r"]<=m["view"]["r"]+1, m
+        if w>=1000:   # barra lateral, à esquerda da coluna, sem cobri-la
+            assert m["tabs"]["r"]<=m["view"]["l"]+1 and m["tabs"]["w"]<=100, m["tabs"]
+            ts=page.evaluate("[...document.querySelectorAll('#tabs button')].map(b=>b.getBoundingClientRect().top)")
+            assert ts==sorted(ts) and ts[-1]-ts[0]>100, ts   # empilhados na vertical
+            page.click('#tabs button[data-tab="explore"]'); page.wait_for_selector("#tabs [data-tab=explore][aria-current=page]")
+            page.click('#tabs button[data-tab="home"]')
+        else:
+            assert m["tabs"]["w"]<=642, m["tabs"]
         assert abs(m["img"]["w"]-m["img"]["h"])<2, m["img"]                      # imagem quadrada continua quadrada
         assert m["img"]["w"]<=512.5, m["img"]                                     # sem ampliar além do tamanho natural
         assert m["card"]["h"]<=321, m["card"]
     page.screenshot(path="/tmp/desktop.png")
+    ir(800,900,False); m=medidas(); assert m['tabs']['w']<=642 and m['tabs']['h']<100, m['tabs']   # 720–999: barra embaixo, na coluna
     ir(390,844,True); m=medidas()
     assert abs(m["view"]["w"]-390)<2 and abs(m["tabs"]["w"]-390)<2, m              # celular não muda
     assert not errs, errs
