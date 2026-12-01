@@ -1,6 +1,6 @@
 <script>
 	// Cabeçalho de "Outras instâncias": endereço, instâncias salvas e aviso. A lista de publicações vem depois, no app.
-	let { host, salvas, aoIr } = $props();
+	let { host, salvas, aoIr, aoRemover } = $props();
 	let texto = $state(host);
 </script>
 
@@ -11,7 +11,10 @@
 {#if salvas.length}
 	<div class="hosts">
 		{#each salvas as s (s)}
-			<button type="button" class="chip ro-chip" aria-pressed={s === host} onclick={() => aoIr(s)}>{s}</button>
+			<span class="host-chip">
+				<button type="button" class="chip ro-chip" aria-pressed={s === host} onclick={() => aoIr(s)}>{s}</button>
+				<button type="button" class="host-x" aria-label="Remover {s} da lista" onclick={() => aoRemover(s)}>×</button>
+			</span>
 		{/each}
 	</div>
 {/if}

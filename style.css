@@ -287,6 +287,9 @@ a.icon-btn { padding: 8px; display: grid; place-items: center; min-width: 44px; 
 .inst-form { display: flex; gap: 8px; padding: 12px 16px 4px; }
 .inst-form input { flex: 1; min-width: 0; }
 .hosts { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 16px; }
+.host-chip { display: inline-flex; align-items: center; }
+.host-chip .chip { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.host-x { align-self: stretch; min-width: 36px; border: 1px solid var(--border); border-left: 0; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; }
 .note { padding: 4px 16px 8px; }
 
 input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
