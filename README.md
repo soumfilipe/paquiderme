@@ -1,5 +1,11 @@
 # Paquiderme
 
+> **Mudou de casa.** O Paquiderme agora é o **Social** do Life OS: https://os.filipecosta.eti.br/social/
+> (código em `soumfilipe/sdv`, pasta `src/lib/social/`). Este repositório guarda o histórico. O domínio antigo publica
+> só `redirecionamento/`: uma página que leva ao endereço novo (mantendo `?text=&url=` do compartilhar) e um
+> `sw.js` que substitui o service worker do app, apaga os caches e se desinstala. O login precisa ser feito de novo
+> no endereço novo.
+
 Cliente pessoal e estático para o fediverso (API compatível com Mastodon), pensado para rodar no Safari do iPhone como PWA. Sem servidor próprio: tudo roda no navegador e fala direto com a instância.
 
 ## Como funciona
@@ -18,7 +24,7 @@ npm run build    # gera dist/ (inclui o service worker com a lista de arquivos e
 O `sw.js` da raiz é só o modelo; o build gera o de `dist/`.
 
 ## Publicação
-`.github/workflows/pages.yml` constrói e publica `dist/` no GitHub Pages a cada push em `principal` (em *Settings → Pages* a fonte precisa ser **GitHub Actions**). `.github/workflows/verificar.yml` roda lint, build, `npm audit` e os testes e2e em cada pull request. O domínio próprio fica no arquivo `CNAME`. No iPhone: abra no Safari → Compartilhar → *Adicionar à Tela de Início* e faça o login **de dentro do app instalado**.
+`.github/workflows/pages.yml` publica `redirecionamento/` no GitHub Pages (antes construía e publicava `dist/`) a cada push em `principal` (em *Settings → Pages* a fonte precisa ser **GitHub Actions**). `.github/workflows/verificar.yml` roda lint, build, `npm audit` e os testes e2e em cada pull request. O domínio próprio fica no arquivo `CNAME`. No iPhone: abra no Safari → Compartilhar → *Adicionar à Tela de Início* e faça o login **de dentro do app instalado**.
 
 ## Como uma versão nova chega
 O service worker novo baixa em segundo plano e espera; o app mostra "nova versão do app · atualizar" (`src/telas/AvisoAtualizacao.svelte`). Ao tocar, o SW novo assume (`SKIP_WAITING`) e a página recarrega. Nada recarrega sozinho, para não perder um rascunho. Plano B: Configurações → *Atualizar o app (limpar cache)*.
